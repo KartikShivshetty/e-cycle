@@ -43,8 +43,7 @@ export default function ComplaintsPage() {
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
 
   const loadData = async () => {
-    try {.
-      
+    try {
       const [compRes, reqRes, recRes] = await Promise.all([
         api.getUserComplaints().catch(() => ({ complaints: [] })),
         api.getUserRequests().catch(() => ({ requests: [] })),
