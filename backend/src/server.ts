@@ -3,6 +3,7 @@ import cors from 'cors';
 import path from 'path';
 import dotenv from 'dotenv';
 import { testConnection } from './config/db';
+import { initDbIfNeeded } from './config/initDb';
 import { sessionMiddleware } from './config/session';
 
 // Import Routes
@@ -109,6 +110,7 @@ async function startServer() {
     console.error('⚠️ Warning: Initial database connection check failed. Will retry on request.');
   } else {
     console.log('✅ Connected to MySQL 8.0 (ecycle_db) successfully.');
+    await initDbIfNeeded();
   }
 
   app.listen(PORT, '0.0.0.0', () => {
