@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --eco-bg: #F7F8F4;
+    --eco-surface: #FFFFFF;
+    --eco-text: #1C2420;
+    --eco-muted: #737B75;
+    --eco-primary: #285B43;
+    --eco-primary-hover: #1F4734;
+    --eco-secondary: #8DAA91;
+    --eco-tint: #EAF1E9;
+    --eco-border: #E4E8E2;
+  }
+
+  body {
+    background-color: var(--eco-bg);
+    color: var(--eco-text);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Custom Micro-interactions */
+.btn-primary {
+  @apply bg-eco-primary hover:bg-eco-primary-hover text-white font-medium px-4 py-2.5 rounded-xl transition-all duration-200 active:scale-[0.98] shadow-subtle inline-flex items-center justify-center gap-2;
+}
+
+.btn-secondary {
+  @apply bg-eco-surface hover:bg-eco-tint text-eco-text border border-eco-border font-medium px-4 py-2.5 rounded-xl transition-all duration-200 active:scale-[0.98] inline-flex items-center justify-center gap-2;
+}
+
+.btn-outline {
+  @apply border border-eco-primary text-eco-primary hover:bg-eco-tint font-medium px-4 py-2.5 rounded-xl transition-all duration-200 active:scale-[0.98] inline-flex items-center justify-center gap-2;
+}
+
+.card-eco {
+  @apply bg-eco-surface border border-eco-border rounded-2xl shadow-subtle p-6 transition-all duration-200;
+}
+
+.badge-tag {
+  @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium tracking-wide;
+}
+
+/* Restrained animations */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
