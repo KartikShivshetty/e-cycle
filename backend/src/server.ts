@@ -35,6 +35,19 @@ app.use(
   })
 );
 
+// Auto-initialize DB once in serverless environments
+let dbInitPromise: Promise<void> | null = null;
+app.use(async (_req: Request, _res: Response, next: NextFunction) => {
+  if (!dbInitPromise) {
+    dbInitPromise = initDbIfNeeded().catch((err) => {
+      console.error('Lazy DB init error:', err);
+      dbInitPromise = null;
+    });
+  }
+  await dbInitPromise;
+  next();
+});
+
 // 2. Body Parsers
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -120,4 +133,8 @@ async function startServer() {
   });
 }
 
-startServer();
+if (!process.env.VERCEL) {
+  startServer();
+}
+
+export default app;
